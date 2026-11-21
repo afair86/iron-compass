@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { FREE_PACK_DOWNLOAD, PACK_EMAIL_CONSENT, PACK_EMAIL_CONSENT_VERSION, PACK_EXPERIMENT, freeRecommendations, packCta, type PackVariant } from "@/lib/freePack";
 import { submitPublicForm, submissionError } from "@/lib/formResponse";
+import { disablePackMeasurement } from "@/lib/packMeasurement";
 
 type GrowthWindow = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
 const GA_ID = process.env.NEXT_PUBLIC_PACK_GA4_ID || "";
@@ -22,6 +23,12 @@ export default function PackFunnel({ emailEnabled, providerName }: { emailEnable
   const submitting = useRef(false);
   const measured = useRef(false);
   const recommendation = freeRecommendations[topic];
+
+  useEffect(() => () => {
+    if (!measured.current) return;
+    measured.current = false;
+    disablePackMeasurement(GA_ID, PACK_EXPERIMENT);
+  }, []);
 
   function track(name: "pack_exposure" | "pack_request_accepted" | "pack_download" | "pack_app_open" | "pack_guide_open") {
     if (!measured.current) return;
@@ -53,16 +60,7 @@ export default function PackFunnel({ emailEnabled, providerName }: { emailEnable
   }
   function stopMeasurement() {
     measured.current = false;
-    // Disable this property immediately; no denied-consent pings or new queued events.
-    (window as unknown as Record<string, unknown>)[`ga-disable-${GA_ID}`] = true;
-    (window as GrowthWindow).gtag?.("consent", "update", { analytics_storage: "denied" });
-    document.getElementById("pack-measurement")?.remove();
-    try { sessionStorage.removeItem(PACK_EXPERIMENT); } catch { /* Storage may be denied. */ }
-    for (const name of ["_ga", `_ga_${GA_ID.replace("G-", "")}`]) {
-      document.cookie = `${name}=; Max-Age=0; path=/`;
-      document.cookie = `${name}=; Max-Age=0; path=/; domain=${location.hostname}`;
-      document.cookie = `${name}=; Max-Age=0; path=/; domain=.${location.hostname}`;
-    }
+    disablePackMeasurement(GA_ID, PACK_EXPERIMENT);
     setMeasurement(false);
     setVariant("control");
   }
