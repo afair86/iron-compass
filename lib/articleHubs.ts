@@ -77,13 +77,13 @@ export const financialHubLinks: TopicHubLink[] = [
     title: "Give your money three clear jobs",
     href: "/blog/fortress-method-financial-confidence",
     description:
-      "Survival, stability, and surplus buckets for long-term control.",
+      "Separate expenses, reserve balances and future goals before making decisions.",
   },
   {
     title: "Cash Defense and Offense",
     href: "/blog/cash-defense-and-offense",
     description:
-      "Eight-week sprint to tighten burn, add revenue, and automate basics.",
+      "Separate essential commitments from optional spending and prepare questions before investing.",
   },
   {
     title: "Put bills and cash reserves on a regular schedule",

@@ -30,8 +30,8 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
-      - name: Check production dependency advisories
-        run: npm audit --omit=dev --audit-level=high
+      - name: Check runtime and development dependency advisories
+        run: npm audit --audit-level=high
       - name: Existing tests and smoke harness self-tests
         run: node --test tests/*.test.mjs scripts/source-status.test.mjs scripts/ci/*.test.mjs
       - name: Lint

@@ -1,12 +1,39 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { attributes, checkPage, checkUpstream, sitemapPaths, checkLaunchedApp } from './website-smoke.mjs';
+import { attributes, checkPage, checkUpstream, sitemapPaths, checkLaunchedApp, internalDestinations, checkInternalDestinations } from './website-smoke.mjs';
 
 const html = '<html><head><title>Iron Compass</title><meta content="Useful guidance" name="description"><link href="https://ironcompassai.com/" rel="canonical"><script type="application/ld+json">{"@type":"WebPage"}</script></head><body><h1>One clear heading</h1></body></html>';
 test('HTML attributes support both quote styles', () => {
   assert.deepEqual(attributes('<link href="x" rel=\'canonical\'>'), { href: 'x', rel: 'canonical' });
 });
 test('Valid public HTML passes', () => assert.doesNotThrow(() => checkPage(html, '/')));
+test('Rendered SEO drafting instructions fail while script payload text is ignored', () => {
+  for (const text of ['One keyword-rich heading for clarity', 'One keyword-rich heading for the approach']) {
+    assert.throws(() => checkPage(html.replace('</body>', `<h2>${text}</h2></body>`), '/'), /SEO drafting/);
+    assert.doesNotThrow(() => checkPage(html.replace('</body>', `<script>${JSON.stringify(text)}</script></body>`), '/'));
+  }
+});
+
+test('Internal navigation extraction excludes private routes and query values', () => {
+  const anchors = ['#section', '/app/auth', '/api/pack/confirm?token=private', 'mailto:help@example.invalid', 'https://example.invalid/', '/guide?private=x#section', '../other', 'https://ironcompassai.com/contact'];
+  assert.deepEqual([...internalDestinations(anchors.map(href => `<a href="${href}">Link</a>`).join(''), '/blog/example')], ['/guide', '/other', '/contact']);
+});
+
+test('Internal navigation detects an injected broken destination and redirect cycle', async () => {
+  const pages = new Map([['/', '<a href="/missing">Broken</a>']]);
+  await assert.rejects(checkInternalDestinations(pages, async () => ({ response: new Response('', {status:404}) })), /broken internal destination/);
+  await assert.rejects(checkInternalDestinations(pages, async () => ({ response: new Response('', {status:308,headers:{location:'/missing'}}) })), /redirect cycle/);
+});
+
+test('Internal navigation checks once and stops at known routes or app boundaries', async () => {
+  const pages = new Map([['/', '<a href="/contact">Contact</a><a href="/contact">Again</a><a href="/start">Start</a><a href="/known">Known</a>'], ['/known','']]);
+  const requests=[];
+  const count=await checkInternalDestinations(pages,async target=>{
+    requests.push(target);
+    return {response:new Response('',target==='/start'?{status:308,headers:{location:'/app/auth?fixture=1'}}:{status:200})};
+  });
+  assert.equal(count,2); assert.deepEqual(requests,['/contact','/start']);
+});
 test('Missing or repeated H1 fails', () => {
   assert.throws(() => checkPage(html.replace('<h1>One clear heading</h1>', ''), '/'), /one H1/);
   assert.throws(() => checkPage(html.replace('</body>', '<h1>Duplicate</h1></body>'), '/'), /one H1/);
@@ -51,13 +78,21 @@ test('launch acceptance checks real listing, platform, prices and stale messagin
   {name:'Core yearly',price:'199',priceCurrency:'AUD'}, {name:'Elite monthly',price:'34.99',priceCurrency:'AUD'},
   {name:'Elite yearly',price:'349',priceCurrency:'AUD'}]};
  const rendered=`<a href="${url}" aria-label="Download Iron Compass AI on the App Store">Badge</a><script type="application/ld+json">${JSON.stringify({'@graph':[software]})}</script>`;
- assert.doesNotThrow(()=>checkLaunchedApp(rendered,'/download'));
+ assert.doesNotThrow(()=>checkLaunchedApp(rendered,'/pricing'));
  const home=rendered.replace(JSON.stringify(software), JSON.stringify({...software,offers:undefined}));
  assert.doesNotThrow(()=>checkLaunchedApp(home,'/'));
+ assert.doesNotThrow(()=>checkLaunchedApp(home,'/download'));
+ assert.throws(()=>checkLaunchedApp(rendered,'/download'),/priced offers/);
  assert.throws(()=>checkLaunchedApp(rendered,'/'),/priced offers/);
  assert.throws(()=>checkLaunchedApp(home+'<p>Core A$19.99</p>','/'),/price amounts/);
- for(const [before,after] of [['id6822813707','id123'],['apps.apple.com','example.com'],['iOS','Android'],['19.99','12'],['34.99','29']])assert.throws(()=>checkLaunchedApp(rendered.replaceAll(before,after),'/download'));
+ for(const [before,after] of [['id6822813707','id123'],['apps.apple.com','example.com'],['iOS','Android'],['19.99','12'],['34.99','29']])assert.throws(()=>checkLaunchedApp(rendered.replaceAll(before,after),'/pricing'));
  assert.throws(()=>checkLaunchedApp(rendered+'<p>Apple review pending</p>','/'));
- assert.throws(()=>checkLaunchedApp(rendered.replace(/<a.*?<\/a>/,''),'/download'));
- assert.throws(()=>checkLaunchedApp(rendered.replace(/<script.*?<\/script>/,''),'/download'));
+ assert.throws(()=>checkLaunchedApp(rendered.replace(/<a.*?<\/a>/,''),'/pricing'));
+ assert.throws(()=>checkLaunchedApp(rendered.replace(/<script.*?<\/script>/,''),'/pricing'));
+});
+
+test('domain software schema omits offers whose prices are not visible',()=>{
+ const domain=html.replace('https://ironcompassai.com/','https://ironcompassai.com/domains/discipline').replace('{"@type":"WebPage"}',JSON.stringify({'@graph':[{'@type':'SoftwareApplication'}]}));
+ assert.doesNotThrow(()=>checkPage(domain,'/domains/discipline'));
+ assert.throws(()=>checkPage(domain.replace('"SoftwareApplication"','"SoftwareApplication","offers":[{"price":"19.99"}]'),'/domains/discipline'),/non-visible priced offers/);
 });

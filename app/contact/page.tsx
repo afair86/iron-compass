@@ -26,7 +26,7 @@ const channels = [
 const responseStandards = [
   "Email is the way to reach us. Expect a reply within two business days.",
   "Include the account email and a brief description of what you need help with.",
-  "We do not outsource member data or sell contact information—ever.",
+  "We do not sell personal information. Our Privacy Policy explains the service providers we use and how they handle information.",
 ];
 
 export default function ContactPage() {

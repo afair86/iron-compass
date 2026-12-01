@@ -8,7 +8,7 @@ const {minimatch}=estreeRequire('minimatch');
 const version=JSON.parse(require('node:fs').readFileSync(join(dirname(estreeRequire.resolve('minimatch/package.json')),'package.json'),'utf8')).version;
 
 test('Scoped tooling override resolves patched named API without changing legacy consumers',()=>{
-  assert.equal(version,'11.0.1');assert.equal(typeof minimatch,'function');
+  assert.equal(version,'11.0.8');assert.equal(typeof minimatch,'function');
   const eslintRequire=createRequire(require.resolve('eslint'));
   assert.equal(eslintRequire('minimatch/package.json').version,'3.1.5','unrelated legacy function API is not overridden');
 });

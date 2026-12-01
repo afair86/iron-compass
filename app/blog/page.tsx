@@ -48,7 +48,7 @@ const summaryFallbacks: Record<string, string> = {
   "small-team-leadership-cadence":
     "Run a 3–12 person team with standards, weekly cadence, and crisp feedback loops.",
   "cash-defense-and-offense":
-    "An eight-week sprint to tighten burn, add revenue, and automate the basics for financial control.",
+    "Separate essential commitments from optional spending and prepare questions before making investment decisions.",
   "discipline-under-fire-holding-the-line":
     "Keep your standards alive during chaos with survive/standard/surge days and anchor scripts.",
   "command-calm-after-action-leadership":

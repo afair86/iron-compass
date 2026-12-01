@@ -21,7 +21,7 @@ const sections = [
   {
     title: "Eligibility & Responsible Use",
     body:
-      "You must be of legal age in your jurisdiction and capable of entering binding agreements. Use the platform responsibly, maintain truthful information, and do not share access with anyone who would violate these standards.",
+      "You must be of legal age in your jurisdiction and capable of entering binding agreements. The minimum age described in our Privacy Policy does not replace these eligibility requirements. Use the platform responsibly, maintain truthful information, and do not share access with anyone who would violate these standards.",
   },
   {
     title: "Accounts & Security",
@@ -120,7 +120,7 @@ export default function TermsPage() {
 
         <section className="ic-panel space-y-4 ic-align-center">
           <div className="space-y-2">
-            <h2 className="ic-section-heading">Reach the Legal Team</h2>
+            <h2 className="ic-section-heading">Legal questions</h2>
           </div>
           <p className="ic-section-copy ic-section-copy--muted text-sm">
             Use the <a href="/contact" className="underline">contact page</a> for compliance questions, dispute notices, or clarifications. Include a
