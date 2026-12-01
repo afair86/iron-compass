@@ -210,3 +210,6 @@ html body .ic-mobile-nav:not([data-open="true"]) { visibility: hidden; }
   html body .ic-nav-toggle { display: inline-flex; }
   html body .ic-mobile-nav { display: block; }
 }
+
+/* Keep the secondary hero action readable over the approved photograph. */
+html body main #home .ic-cta-pair > a.ic-btn-ghost { color: #f0f2f5; }
