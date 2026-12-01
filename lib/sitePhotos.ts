@@ -38,7 +38,7 @@ export const pagePhotoAlts = {
   blog: "Iron Compass AI journal: practical guides for men on discipline, strength, leadership, money, grief, and purpose",
   contact: "Contact Iron Compass AI",
   domains: "The ten Iron Compass AI life domains: discipline, identity, health, bonds, purpose, finance, resilience, fall and rise, grief, and legacy",
-  homeHero: "Iron Compass AI helps men build strength, discipline and character",
+  homeHero: "Two men aboard a sailing boat, one at the helm and the other writing in a journal",
   philosophy: "Iron Compass AI philosophy: practical discipline, purpose, and character for men",
 } as const;
 

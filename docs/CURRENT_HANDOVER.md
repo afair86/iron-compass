@@ -1,3 +1,10 @@
+## 1 December 2026 — Combined website candidate, not yet released
+
+Isolated branch release/website-combined-20261201 starts from 08d56e5 (descendant of live 3d0aa5b). Includes approved original boat image with lighter directional shading, responsive phone crop, aligned sharing/sitemap imagery, no homepage prices, reviewed practical guide/free-pack examples, and consent lifecycle repairs. App rewrites, dependencies, customer campaign settings and app/API/native sources unchanged. GA4 remains disabled in production pending account privacy verification; no production measurement activation is claimed.
+
+Local build/TypeScript and targeted 14 homepage/consent tests pass after final fixes. Prior full suite:78 pass/1 optional skip; lint0errors/4existingwarnings; production dependency audit0vulnerabilities. Updated local203request smoke passes. Actual browser390px/1440px views show both faces, readable copy, no text boxes or horizontal overflow. Independent source review closed identified defects. Hosted stage, clean-source CI, app parity and post-release checks still required. Rollback: dpl_CPdsTQVpG1ZQugwRgL3GV55wB3Wo.
+
+New86section ownerdirective was added to the existing private website register as not-tested requirements;230 original checks and separate app authority preserved. This release is not a complete master audit. Private account figures/address/evidence remain outside public source.
 # CURRENT HANDOVER
 
 ## 21 November 2026, 20:34 AEST — GA4 setup authorised; dashboard access blocked
@@ -444,6 +451,7 @@ Next engineering priorities are hosted source-provenance verification and propor
 
 ## 14 November 2026 — owner requested brighter, more photorealistic man
 Generated a brighter photographic-style revision from the existing hero, retaining the seated man/lookout composition. Copied the generated asset to public/images/home/horizon-man.png in this isolated branch; source original remains in git and generated original retained. Not deployed. Earlier CSS-only screenshot evidence predates this new asset; responsive crop, image optimisation and text contrast must be rechecked before release.
+
 
 
 

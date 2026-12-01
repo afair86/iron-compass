@@ -22,6 +22,8 @@ export default function FreePackPage() {
       <h2 id="pack-worksheet-heading" className="ic-section-heading">Your seven-day worksheet</h2>
       {packSections.map(section => <article key={section.title} className="space-y-3"><h3>{section.title}</h3><p>{section.copy}</p><p className="pack-prompt">{section.prompt}</p></article>)}
       <p>Use paper or the downloadable worksheet to keep your answers. These prompts are general practice, not a promise of a particular result.</p>
+      <p>Start with one action and its smaller version. If the week changes, record the next realistic opportunity; keep unfinished work visible. For worked examples, read <Link href="/blog/quiet-discipline-protocol-busy-men#daily-discipline-checklist">the daily commitment checklist</Link>.</p>
+      <p>When a daily place for your record would help, <Link href="/app">sign in or create an account</Link>, or <Link href="/download">see the app options</Link>. This worksheet stays available without either.</p>
     </section>
   </div></PageShell>;
 }

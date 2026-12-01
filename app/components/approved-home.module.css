@@ -453,3 +453,25 @@
 .guideLinks a:focus-visible { outline:2px solid var(--ic-text-heading); outline-offset:4px; }
 .guideLinks p { margin:16px 0 0; color:var(--ic-text-main); line-height:1.7; }
 @media(max-width:760px) { .guideLinks { grid-template-columns:minmax(0,1fr); } }
+
+/* Owner-approved sailing hero: open water for copy; no text panels. */
+.heroPhoto { object-position: center center; }
+.hero::after { background: linear-gradient(90deg, rgba(20,32,44,.76) 0%, rgba(20,32,44,.76) 43%, rgba(20,32,44,.06) 56%, transparent 65%); }
+.heroInner { display: block; min-height: 600px; padding-top: 72px; padding-bottom: 72px; }
+.banner { display: none; }
+.heroCopy { width: 43%; padding: 0; text-align: left; }
+.heroCopy h1 { font-size: 42px; max-width: 19ch; margin-left: 0; }
+.heroCopy > p { font-size: 16px; }
+.heroCopy :global(.ic-cta-pair) { gap: 12px; }
+.heroCopy :global(.ic-cta-pair) a { min-width: 0; }
+@media (max-width: 899px) {
+  .hero { --hero-photo-height: clamp(190px, 65vw, 300px); }
+  .heroPhoto { height: var(--hero-photo-height) !important; object-position: 100% center; }
+  .hero::after { background: linear-gradient(180deg, transparent 0, transparent calc(var(--hero-photo-height) * .6), #262c34 var(--hero-photo-height)); }
+  .heroInner { min-height: 0; padding-top: var(--hero-photo-height); padding-bottom: 48px; }
+  .heroCopy { width: 100%; }
+  .heroCopy h1 { font-size: clamp(1.9rem, 6vw, 2.8rem); text-align: left; }
+  .heroCopy > p { text-align: left; }
+}
+
+.heroCopy > p.appLine { font-size: 16px; }

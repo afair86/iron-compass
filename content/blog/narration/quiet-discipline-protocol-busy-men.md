@@ -10,6 +10,37 @@ A useful daily note asks five questions. What is mine to take care of? What does
 
 You can use the free checklist in the article or write those questions in a notebook. No app is needed for the exercise.
 
+How do I stay consistent when my week changes?
+
+Keep one responsibility in view, then change the next action to fit the space you actually have. Moving a session is a planning decision. Completing a smaller action is a smaller action. Neither means pretending the original task is finished.
+
+These are illustrative examples, not fixed timetables or accounts of real members. Each assumes the action is safe and that work, care and necessary rest come first.
+
+A regular workweek with caring commitments
+
+Suppose your commitment is three training sessions this week, and a family appointment takes the evening you had planned to train. Keep the weekly goal if another realistic opportunity remains. Choose that opportunity now rather than promising to fit it in somewhere.
+
+If only a short gap is available today, prepare your kit and write the next session in your own record. That preparation helps you start; it is not a completed training session. If the rest of the week has no room, review the target deliberately instead of borrowing time from an unagreed caring duty.
+
+A rotating roster
+
+Suppose your commitment is to prepare for the next workday. Use an event that still happens when start times move: after the main meal, check the next start time and prepare the items you need.
+
+On a crowded day, the smaller version might be putting the essentials beside the door. Move the remaining preparation to the next safe opportunity before departure. Record what is still outstanding. The cue follows the day you have, rather than assuming every morning looks the same.
+
+An unpredictable week
+
+Suppose you are studying, self-employed or responding to changing family needs, and your commitment is one weekly review of upcoming bills. Your planned opportunity disappears. Keep the review open and choose the next quiet opportunity before the earliest due date.
+
+For a smaller action now, identify that earliest due date and write one next step. This does not pay a bill or complete the review. If the responsibility cannot wait, make the necessary decision or ask the relevant person for help; a habit record is not a substitute for dealing with an urgent obligation.
+
+Try one commitment for seven days
+
+Pick a habit, make a lighter version for hard days and review what actually worked. Use the free seven-day follow-through pack to write the action, fallback and next opportunity. The whole worksheet is available without an email address or account.
+
+After the week, keep what fitted and change one part that did not. If you want a daily place for your record, explore the app or sign in or create an account. The paper practice remains useful on its own.
+
+
 The longer method uses one anchor. That might be a short morning alignment, a focused block of important work or an evening review. Choose one that fits the day instead of adding every useful practice at once. If mornings are already taken by children and travel, an evening anchor may be more realistic.
 
 Write the standard before you need to act. Set the environment so starting is straightforward. Keep the first action clear, finish the agreed work and review it briefly. A weekly check then asks what helped, what got in the way and which one adjustment is worth keeping.

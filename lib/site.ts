@@ -26,8 +26,9 @@ export function appStoreHref(): string {
     return IOS_APP_STORE_URL;
   }
 }
-/** The homepage sunset. Used when Iron Compass AI is shared or shown in search. */
-export const HOME_SHARE_IMAGE = `${SITE_URL}/images/home/horizon-man.png`;
+/** Keep the visible homepage, sharing image and image sitemap consistent. */
+export const HOME_HERO_IMAGE = "/images/home/sailing-responsibility.png";
+export const HOME_SHARE_IMAGE = `${SITE_URL}${HOME_HERO_IMAGE}`;
 export const DEFAULT_OG_IMAGE = HOME_SHARE_IMAGE;
 export const ORGANIZATION_LOGO = `${SITE_URL}/iron-compass-logo-og.png`;
 export const DOMAIN_SOCIAL_IMAGE = HOME_SHARE_IMAGE;
