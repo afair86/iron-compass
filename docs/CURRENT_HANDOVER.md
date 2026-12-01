@@ -1,3 +1,13 @@
+## 2 December 2026 — Audit repairs published and verified
+
+Live source 4ae7dcd0a6bcf60820fbc30676afa6a9067067e4, deployment dpl_3vFQk1NNaxMqFApPDRsZnf5uqZEu. Rollback dpl_F1YMn5gN2ZHuQZZECqjnraB5wJ5Z. Approved boat image, layout, pricing, app routing and active email sequence preserved. Security patches include cross-spawn7.1.0, minimatch11.0.8 and ws8.23.0; runtime dependency records unchanged. Repaired unsupported content, misleading summaries, visible drafting text, arithmetic, non-visible price schema and policy wording.
+
+CI 46752802478 passed:85tests,1optional skip,0failures; build/TypeScript passed; lint0errors/4existing warnings; full advisory audit0vulnerabilities.335 hosted stage checks and335 live checks passed. Three app HTML routes plus referenced app assets match the pre-release baseline. Desktop and390px browser checks preserve the approved hero/navigation; physical-device acceptance remains separate. Ten-minute production error query returned no clusters.
+
+Existing pack-only optional Analytics is now available after explicit visitor consent. Staged tag absent before consent, present after consent, removed on withdrawal; Google Realtime received synthetic pack_exposure and pack_guide_open. Experiment remains off. No commercial uplift or real visitor count is inferred from test events. No app/API/native/billing/customer-state change.
+
+Remaining assurance: physical devices/assistive technology, specialist review, app-owned product parity, search indexing outcomes and external network categorisation. These are not certified by this release. Older entries below are historical.
+
 ## 1 December 2026 — Audit remediation approved, candidate tested locally
 
 Owner explicitly instructed fixing the audit findings and deploying. This candidate is based on the verified current live source 5fd876122c3b8236f6876c4043ceeb6dc88a1c45 / dpl_F1YMn5gN2ZHuQZZECqjnraB5wJ5Z, which already serves the approved boat hero. Older main and the historical preparation entries below are not release targets.
