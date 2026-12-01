@@ -52,6 +52,10 @@ test('launch acceptance checks real listing, platform, prices and stale messagin
   {name:'Elite yearly',price:'349',priceCurrency:'AUD'}]};
  const rendered=`<a href="${url}" aria-label="Download Iron Compass AI on the App Store">Badge</a><script type="application/ld+json">${JSON.stringify({'@graph':[software]})}</script>`;
  assert.doesNotThrow(()=>checkLaunchedApp(rendered,'/download'));
+ const home=rendered.replace(JSON.stringify(software), JSON.stringify({...software,offers:undefined}));
+ assert.doesNotThrow(()=>checkLaunchedApp(home,'/'));
+ assert.throws(()=>checkLaunchedApp(rendered,'/'),/priced offers/);
+ assert.throws(()=>checkLaunchedApp(home+'<p>Core A$19.99</p>','/'),/price amounts/);
  for(const [before,after] of [['id6822813707','id123'],['apps.apple.com','example.com'],['iOS','Android'],['19.99','12'],['34.99','29']])assert.throws(()=>checkLaunchedApp(rendered.replaceAll(before,after),'/download'));
  assert.throws(()=>checkLaunchedApp(rendered+'<p>Apple review pending</p>','/'));
  assert.throws(()=>checkLaunchedApp(rendered.replace(/<a.*?<\/a>/,''),'/download'));

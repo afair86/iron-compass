@@ -1,4 +1,19 @@
+## 1 December 2026 — Combined website candidate, not yet released
+
+Isolated branch release/website-combined-20261201 starts from 08d56e5 (descendant of live 3d0aa5b). Includes approved original boat image with lighter directional shading, responsive phone crop, aligned sharing/sitemap imagery, no homepage prices, reviewed practical guide/free-pack examples, and consent lifecycle repairs. App rewrites, dependencies, customer campaign settings and app/API/native sources unchanged. GA4 remains disabled in production pending account privacy verification; no production measurement activation is claimed.
+
+Local build/TypeScript and targeted 14 homepage/consent tests pass after final fixes. Prior full suite:78 pass/1 optional skip; lint0errors/4existingwarnings; production dependency audit0vulnerabilities. Updated local203request smoke passes. Actual browser390px/1440px views show both faces, readable copy, no text boxes or horizontal overflow. Independent source review closed identified defects. Hosted stage, clean-source CI, app parity and post-release checks still required. Rollback: dpl_CPdsTQVpG1ZQugwRgL3GV55wB3Wo.
+
+New86section ownerdirective was added to the existing private website register as not-tested requirements;230 original checks and separate app authority preserved. This release is not a complete master audit. Private account figures/address/evidence remain outside public source.
 # CURRENT HANDOVER
+
+## 21 November 2026, 20:34 AEST — GA4 setup authorised; dashboard access blocked
+
+Owner authorised proceeding with free GA4 setup and remaining connections, keeping the live app protected and adding no paid services. Creation is BLOCKED: analytics.google.com returned ERR_NAME_NOT_RESOLVED in the browser and the computer's DNS lookup returned name does not exist. Connected reporting tools expose no property creation operation; no property/stream/measurement ID was created, terms accepted, environment changed or tracking activated. Existing Search Console reporting connection remains as previously verified. Owner asked whether Analytics opens in their usual browser/phone; response pending. Do not change DNS/security controls or substitute a paid tracker.
+
+Local branch fix/ga4-consent-lifecycle-20261121 adds cleanup when leaving the free-pack component: immediately disable its property, deny analytics consent, remove its script/session assignment and expire its cookies. Explicit Stop uses the same helper; blocked browser storage cannot interrupt cookie cleanup. No effect on measurement when no valid property is configured. This is a pre-activation hardening change, not evidence of an active production data leak. Local focused tests13/13, TypeScript, changed-file ESLint and production build pass. No browser/provider payload, Realtime delivery, exact-source CI or hosted-stage acceptance is certified for this change. It remains LOCAL / NOT PUSHED / NOT RELEASED; live website functional source remains3d0aa5b and app unchanged. No account metrics belong in this public handover.
+
+Next: restore normal Analytics dashboard access, create the owner-controlled Standard property under the existing approved contract, inspect actual privacy settings, and validate the exact-source preview lifecycle/network and event delivery before activation. No experiments, native SDK, paid service or billing/auth changes. Source reference for the immediate property off-switch: https://developers.google.com/tag-platform/security/guides/privacy .
 
 ## 21 November 2026 — App Store website launch LIVE; Search Console connected
 
@@ -436,6 +451,7 @@ Next engineering priorities are hosted source-provenance verification and propor
 
 ## 14 November 2026 — owner requested brighter, more photorealistic man
 Generated a brighter photographic-style revision from the existing hero, retaining the seated man/lookout composition. Copied the generated asset to public/images/home/horizon-man.png in this isolated branch; source original remains in git and generated original retained. Not deployed. Earlier CSS-only screenshot evidence predates this new asset; responsive crop, image optimisation and text contrast must be rechecked before release.
+
 
 
 

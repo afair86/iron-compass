@@ -15,7 +15,8 @@ export const metadata = {
   },
 };
 
-const appSchema = { "@context": "https://schema.org", ...appSoftwareSchema };
+// Prices remain on the pricing and app overview pages, not this introduction.
+const appSchema = { "@context": "https://schema.org", ...appSoftwareSchema, offers: undefined };
 
 export default function HomePage() {
   return (

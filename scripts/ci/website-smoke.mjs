@@ -72,6 +72,11 @@ export function checkLaunchedApp(html, pagePath) {
   for(const app of software){
     assert(app.operatingSystem.includes('iOS')&&app.operatingSystem.includes('Web'),`${pagePath}: platform schema out of date`);
     assert(storeLinks.some(a=>a.href.replaceAll('&amp;','&')===app.downloadUrl),`${pagePath}: schema download differs from visible badge`);
+    if (pagePath === '/') {
+      assert.equal(app.offers, undefined, 'Homepage must not publish priced offers');
+      assert(!/A\$\s*\d/.test(html), 'Homepage must not display price amounts');
+      continue;
+    }
     assert.deepEqual(app.offers.map(({name,price,priceCurrency})=>({name,price,priceCurrency})),[
       {name:'Free',price:'0',priceCurrency:'AUD'},
       {name:'Core monthly',price:'19.99',priceCurrency:'AUD'},

@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { FREE_PACK_DOWNLOAD, PACK_EMAIL_CONSENT, PACK_EMAIL_CONSENT_VERSION, PACK_EXPERIMENT, freeRecommendations, packCta, type PackVariant } from "@/lib/freePack";
 import { submitPublicForm, submissionError } from "@/lib/formResponse";
+import { disablePackMeasurement } from "@/lib/packMeasurement";
 
 type GrowthWindow = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
 const GA_ID = process.env.NEXT_PUBLIC_PACK_GA4_ID || "";
@@ -23,6 +24,12 @@ export default function PackFunnel({ emailEnabled, providerName }: { emailEnable
   const measured = useRef(false);
   const recommendation = freeRecommendations[topic];
 
+  useEffect(() => () => {
+    if (!measured.current) return;
+    measured.current = false;
+    disablePackMeasurement(GA_ID, PACK_EXPERIMENT);
+  }, []);
+
   function track(name: "pack_exposure" | "pack_request_accepted" | "pack_download" | "pack_app_open" | "pack_guide_open") {
     if (!measured.current) return;
     (window as GrowthWindow).gtag?.("event", name, { experiment_id: PACK_EXPERIMENT, variant, page_location: "https://ironcompassai.com/free-pack", page_referrer: "" });
@@ -41,11 +48,16 @@ export default function PackFunnel({ emailEnabled, providerName }: { emailEnable
     const w = window as GrowthWindow;
     (window as unknown as Record<string, unknown>)[`ga-disable-${GA_ID}`] = false;
     w.dataLayer = w.dataLayer || [];
-    w.gtag = w.gtag || function (...args: unknown[]) { w.dataLayer!.push(args); };
+    // Google processes Arguments objects as commands, not plain array data-layer entries.
+    // eslint-disable-next-line prefer-rest-params -- Google's documented gtag command protocol.
+    w.gtag = w.gtag || function () { w.dataLayer!.push(arguments); };
     w.gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
     w.gtag("consent", "update", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+    // Set privacy defaults before tag initialisation, including automatically configured destinations.
+    const settings = { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false, page_location: "https://ironcompassai.com/free-pack", page_title: "Iron Compass free pack", page_referrer: "", cookie_domain: "none", cookie_expires: 0 };
+    w.gtag("set", settings);
     w.gtag("js", new Date());
-    w.gtag("config", GA_ID, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false, page_location: "https://ironcompassai.com/free-pack", page_referrer: "", cookie_expires: 0 });
+    w.gtag("config", GA_ID, settings);
     w.gtag("event", "pack_exposure", { experiment_id: PACK_EXPERIMENT, variant: selected, page_location: "https://ironcompassai.com/free-pack", page_referrer: "" });
     if (!document.getElementById("pack-measurement")) { const script = document.createElement("script"); script.id = "pack-measurement"; script.async = true; script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`; document.head.appendChild(script); }
     measured.current = true;
@@ -53,16 +65,7 @@ export default function PackFunnel({ emailEnabled, providerName }: { emailEnable
   }
   function stopMeasurement() {
     measured.current = false;
-    // Disable this property immediately; no denied-consent pings or new queued events.
-    (window as unknown as Record<string, unknown>)[`ga-disable-${GA_ID}`] = true;
-    (window as GrowthWindow).gtag?.("consent", "update", { analytics_storage: "denied" });
-    document.getElementById("pack-measurement")?.remove();
-    try { sessionStorage.removeItem(PACK_EXPERIMENT); } catch { /* Storage may be denied. */ }
-    for (const name of ["_ga", `_ga_${GA_ID.replace("G-", "")}`]) {
-      document.cookie = `${name}=; Max-Age=0; path=/`;
-      document.cookie = `${name}=; Max-Age=0; path=/; domain=${location.hostname}`;
-      document.cookie = `${name}=; Max-Age=0; path=/; domain=.${location.hostname}`;
-    }
+    disablePackMeasurement(GA_ID, PACK_EXPERIMENT);
     setMeasurement(false);
     setVariant("control");
   }
@@ -106,7 +109,7 @@ export default function PackFunnel({ emailEnabled, providerName }: { emailEnable
     </section>
     <section className="ic-panel-muted space-y-3" aria-label="Optional measurement">
       <h2 className="ic-section-heading">Optional measurement</h2>
-      <p>Help us compare two versions of the pack’s email button. With your permission, Google Analytics receives this page’s fixed address, the button version and actions such as download or app-link clicks. It does not receive your email, worksheet answers or guide preference. Google also processes technical connection information. Email consent is separate.</p>
+      <p>Help us understand whether this pack is useful. With your permission, Google Analytics records downloads and clicks to the guides or app overview. It does not receive your email, worksheet answers or guide preference. Google also processes technical connection information. Email consent is separate. You can stop measurement here; leaving this page also stops it.</p>
       {measurementAvailable ? measurement ? <button type="button" className="ic-btn-ghost" onClick={stopMeasurement}>Stop measurement</button> : <button type="button" className="ic-btn-ghost" onClick={allowMeasurement}>Allow optional measurement</button> : <p>Measurement is not enabled. No analytics script is loaded by this page.</p>}
     </section>
   </>;

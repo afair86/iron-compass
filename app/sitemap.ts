@@ -5,10 +5,10 @@ import { getAllPosts } from "@/lib/blog";
 import { practicalGuides } from "@/lib/practicalGuides";
 import { griefArticles } from "@/lib/articleHubs";
 import { domainNarratives } from "@/app/domains/narratives";
-import { CANONICAL_DOMAIN_SLUGS, absoluteUrl } from "@/lib/site";
+import { CANONICAL_DOMAIN_SLUGS, absoluteUrl, HOME_HERO_IMAGE } from "@/lib/site";
 import { articlePhoto, domainPhotos, pagePhotos, philosophyPhoto, pagePeoplePhotos } from "@/lib/sitePhotos";
 
-const HOME_HERO = "/images/home/horizon-man.png";
+const HOME_HERO = HOME_HERO_IMAGE;
 
 function absoluteImages(sources: Array<string | undefined>): string[] {
   return [...new Set(sources.filter((src): src is string => Boolean(src)))].map((src) => absoluteUrl(src));
@@ -19,8 +19,8 @@ function imagesInMarkdown(markdown: string): string[] {
 }
 
 const STATIC_PAGE_DATES: Record<string, string> = {
-  "/free-pack": "2026-11-12",
-  "/": "2026-11-21",
+  "/free-pack": "2026-12-01",
+  "/": "2026-12-01",
   "/start": "2026-11-12",
   "/download": "2026-11-21",
   "/pricing": "2026-11-04",
