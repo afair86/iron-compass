@@ -20,9 +20,9 @@ export const domainBlogLinks: Record<DomainSlug, DomainBlogLink[]> = {
       description: "Build capacity at home when gym access is inconsistent or nonexistent.",
     },
     {
-      title: "Metabolic Armor for Busy Fathers",
+      title: "Make Room for Movement as a Father",
       href: "/blog/metabolic-armor-busy-fathers",
-      description: "Keep energy stable when sleep is thin and the schedule owns your day.",
+      description: "Plan suitable movement around work, caring responsibilities and rest.",
     },
   ],
   discipline: [
@@ -90,7 +90,7 @@ export const domainBlogLinks: Record<DomainSlug, DomainBlogLink[]> = {
     {
       title: "Cash Defense and Offense",
       href: "/blog/cash-defense-and-offense",
-      description: "An eight-week sprint to tighten burn, add revenue, and automate the basics.",
+      description: "Separate essential commitments from optional spending and prepare questions before making investment decisions.",
     },
     {
       title: "Cashflow Command AI Copilot",

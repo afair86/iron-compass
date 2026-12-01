@@ -86,7 +86,7 @@ export default function DownloadPage() {
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
-      { ...appSoftwareSchema, mainEntityOfPage: absoluteUrl("/download") },
+      { ...appSoftwareSchema, offers: undefined, mainEntityOfPage: absoluteUrl("/download") },
       {
         "@type": "FAQPage",
         mainEntity: launchFaq.map((faq) => ({

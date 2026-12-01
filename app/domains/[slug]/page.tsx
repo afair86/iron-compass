@@ -36,7 +36,7 @@ export default async function DomainSlugPage({ params }: Props) {
           { "@type": "ListItem", position: 3, name: narrative.h1Title, item: absoluteUrl(`/domains/${slug}`) },
         ],
       },
-      appSoftwareSchema,
+      { ...appSoftwareSchema, offers: undefined },
     ],
   };
   return (

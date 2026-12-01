@@ -5,6 +5,15 @@ import { validateContactBody, deliverContactMessage, MAX_CONTACT_BYTES } from '.
 const valid = { name:'Fixture Visitor', email:'synthetic@example.invalid', message:'Synthetic local test only.' };
 const request=(body,headers={})=>new Request('http://localhost/api/contact',{method:'POST',headers:{'content-type':'application/json',...headers},body});
 
+test('Unconfigured contact fails closed without any external request', async t => {
+  const saved=process.env.CONTACT_WEBHOOK_URL;
+  t.after(()=>{if(saved===undefined)delete process.env.CONTACT_WEBHOOK_URL;else process.env.CONTACT_WEBHOOK_URL=saved;});
+  delete process.env.CONTACT_WEBHOOK_URL;
+  const network=t.mock.method(globalThis,'fetch',async()=>{throw new Error('Unexpected provider request');});
+  await assert.rejects(deliverContactMessage(valid),e=>e.status===503);
+  assert.equal(network.mock.callCount(),0);
+});
+
 test('Contact rejects malformed types and bounds fields before provider access',()=>{
   for(const body of [null,[],{},false,{...valid,name:123},{...valid,email:false},{...valid,message:123},{...valid,name:' '},{...valid,email:'invalid'},{...valid,message:'a'},{...valid,name:'a'.repeat(201)},{...valid,email:'a'.repeat(255)},{...valid,message:'x'.repeat(10001)}]){
     assert.throws(()=>validateContactBody(body),e=>e.status===400);

@@ -69,7 +69,7 @@ const sections = [
   },
   {
     "title": "Minimum Age and Policy Updates",
-    "body": "The service is intended for people aged 16 or older, or a higher minimum where required in your country. It is not directed at children under 16. This policy is version 2026-10-30. Material changes are reflected in the policy version and consent choices where required."
+    "body": "The service is not directed at children under 16. The Terms of Use also require you to be of legal age in your jurisdiction and capable of entering binding agreements; being 16 or older does not by itself establish eligibility. The app policy version is 2026-10-30. Website disclosures were last reviewed on 1 December 2026, including the separate free-pack email and optional measurement sections. Material changes are reflected in the policy version and consent choices where required."
   },
   {
     "title": "Contact",
@@ -92,7 +92,7 @@ export default function PrivacyPage() {
           <h1 className="ic-section-title">Privacy Policy</h1>
           <p className="ic-section-copy ic-section-copy--muted max-w-3xl mx-auto">
             Iron Compass AI is operated by HumanFirst Technologies, an Australian sole-trader business, ABN 96 226 474 355. We treat your data with the
-            same seriousness we require inside the Iron Compass AI brotherhood. This policy covers the website, web app and iPhone app. Version 2026-10-30.
+            same seriousness we require inside the Iron Compass AI brotherhood. This policy covers the website, web app and iPhone app. App policy version 2026-10-30; website disclosures reviewed 1 December 2026.
           </p>
         </section>
 

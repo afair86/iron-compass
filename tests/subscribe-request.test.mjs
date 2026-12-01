@@ -3,6 +3,16 @@ import test from 'node:test';
 import { readSubscribeRequest, validateSubscribeBody, MAX_SUBSCRIBE_BYTES } from '../lib/subscribeRequest.ts';
 import { subscribeEmail, SubscribeError } from '../lib/subscribe.ts';
 
+test('Unconfigured legacy signup fails closed without any external request', async t => {
+  const keys=['SUBSCRIBE_WEBHOOK_URL','RESEND_API_KEY','RESEND_AUDIENCE_ID'];
+  const saved=Object.fromEntries(keys.map(key=>[key,process.env[key]]));
+  t.after(()=>{for(const key of keys){if(saved[key]===undefined)delete process.env[key];else process.env[key]=saved[key];}});
+  for(const key of keys)delete process.env[key];
+  const network=t.mock.method(globalThis,'fetch',async()=>{throw new Error('Unexpected provider request');});
+  await assert.rejects(subscribeEmail('synthetic@example.invalid'),e=>e.status===503);
+  assert.equal(network.mock.callCount(),0);
+});
+
 test('signup body rejects null, arrays and wrong field types without a server exception', () => {
   for (const value of [null, [], false, 12, 'email', {}, { email: 12 }, { email: 'x@y.z', source: false }, { email: 'x@y.z', source: null }, { email: 'a'.repeat(255) }, { email: 'x@y.z', source: 'x'.repeat(81) }]) {
     assert.throws(() => validateSubscribeBody(value), e => e.status === 400);

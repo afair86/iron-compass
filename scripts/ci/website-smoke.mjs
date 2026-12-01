@@ -36,13 +36,71 @@ export function checkPage(html, path) {
   const normalisePath = (value) => new URL(value, publicOrigin).pathname.replace(/\/$/, '') || '/';
   assert.equal(normalisePath(canonical.href), normalisePath(path), `${path}: canonical path changed`);
   const publicMarkup=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'');
+  assert(!/One keyword-rich heading for (?:clarity|the approach)/i.test(publicMarkup), `${path}: exposed SEO drafting instruction`);
   for (const anchor of publicMarkup.matchAll(/<a\b[^>]*>/gi)) {
     const href=attributes(anchor[0]).href;
     if (href) assert(!/^(?:domains\/|start(?:[?#]|$))/.test(href), `${path}: site-root link incorrectly relative: ${href}`);
   }
   for (const script of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
-    if (attributes(script[1]).type === 'application/ld+json') JSON.parse(script[2]);
+    if (attributes(script[1]).type === 'application/ld+json') {
+      const data = JSON.parse(script[2]);
+      if (path.startsWith('/domains/')) {
+        for (const node of data['@graph'] ?? [data]) {
+          if (node['@type'] === 'SoftwareApplication') {
+            assert.equal(node.offers, undefined, `${path}: must not publish non-visible priced offers`);
+          }
+        }
+      }
+    }
   }
+}
+
+/** Public navigation only: never GET a token/API/member route as a link test. */
+export function internalDestinations(html, pagePath) {
+  const result = new Set();
+  const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+  for (const anchor of markup.matchAll(/<a\b[^>]*>/gi)) {
+    const href = attributes(anchor[0]).href;
+    if (!href || href.startsWith('#')) continue;
+    let target;
+    try { target = new URL(href.replaceAll('&amp;', '&'), new URL(pagePath, publicOrigin)); }
+    catch { assert.fail(`${pagePath}: invalid navigation URL`); }
+    if (target.origin !== publicOrigin || /^\/(?:app|api)(?:\/|$)/.test(target.pathname)) continue;
+    // Query-bearing links may include private tokens. Page existence needs no query.
+    result.add(target.pathname);
+  }
+  return result;
+}
+
+export async function checkInternalDestinations(pages, get) {
+  const checked = new Set(pages.keys());
+  const pending = new Set();
+  for (const [pagePath, html] of pages) {
+    for (const destination of internalDestinations(html, pagePath)) {
+      if (!checked.has(destination)) pending.add(destination);
+    }
+  }
+  assert(pending.size <= 500, 'Public link check exceeded bounded route limit');
+  let requests = 0;
+  for (const destination of pending) {
+    let current = destination;
+    const chain = new Set();
+    while (!checked.has(current)) {
+      assert(!chain.has(current) && chain.size < 8, `${destination}: redirect cycle or excessive hops`);
+      chain.add(current);
+      const { response } = await get(current); requests++;
+      assert(response.status >= 200 && response.status < 400, `${destination}: broken internal destination HTTP ${response.status}`);
+      if (response.status < 300) break;
+      const location = response.headers.get('location');
+      assert(location, `${destination}: redirect missing destination`);
+      const next = new URL(location, new URL(current, publicOrigin));
+      // App, external and API destinations have their own acceptance; do not follow.
+      if (next.origin !== publicOrigin || /^\/(?:app|api)(?:\/|$)/.test(next.pathname)) break;
+      current = next.pathname;
+    }
+    for (const route of chain) checked.add(route);
+  }
+  return requests;
 }
 
 export function checkUpstream(manifest) {
@@ -72,9 +130,9 @@ export function checkLaunchedApp(html, pagePath) {
   for(const app of software){
     assert(app.operatingSystem.includes('iOS')&&app.operatingSystem.includes('Web'),`${pagePath}: platform schema out of date`);
     assert(storeLinks.some(a=>a.href.replaceAll('&amp;','&')===app.downloadUrl),`${pagePath}: schema download differs from visible badge`);
-    if (pagePath === '/') {
-      assert.equal(app.offers, undefined, 'Homepage must not publish priced offers');
-      assert(!/A\$\s*\d/.test(html), 'Homepage must not display price amounts');
+    if (pagePath === '/' || pagePath === '/download') {
+      assert.equal(app.offers, undefined, `${pagePath}: must not publish non-visible priced offers`);
+      if (pagePath === '/') assert(!/A\$\s*\d/.test(html), 'Homepage must not display price amounts');
       continue;
     }
     assert.deepEqual(app.offers.map(({name,price,priceCurrency})=>({name,price,priceCurrency})),[
@@ -166,8 +224,10 @@ export async function main() {
         const { response, body } = await get(path);
         assert.equal(response.status, 200, `Sitemap route ${path}`);
         checkPage(body, path);
+        pages.set(path, body);
       }));
     }
+    const internalLinkRequests = await checkInternalDestinations(pages, get);
     const redirects = (manifest.redirects || []).filter((r) => !r.internal && !r.has?.length && !r.missing?.length && !/[:*()?]/.test(r.source));
     for (const rule of redirects) {
       const { response } = await get(rule.source);
@@ -225,7 +285,7 @@ export async function main() {
     const source = JSON.parse(version.body);
     if (process.env.SOURCE_STATUS_COMMIT) assert.equal(source.sourceCommit, process.env.SOURCE_STATUS_COMMIT, 'Built source identity');
     assert.equal(source.metadataConflict, false, 'Conflicting build metadata');
-    console.log(JSON.stringify({ result: 'PASS', pageChecks: pages.size, sitemapUrls: paths.length, sitemapMetadataChecks: paths.length, redirects: redirects.length, assets: assetPaths.size, localRequests: checks, sourceCommit: source.sourceCommit, exactCommitBuild: source.exactCommitBuild, limits: 'Local HTTP/HTML checks only; no browser interactions, real account, billing, or live backend tests.' }, null, 2));
+    console.log(JSON.stringify({ result: 'PASS', pageChecks: pages.size, sitemapUrls: paths.length, sitemapMetadataChecks: paths.length, internalLinkRequests, redirects: redirects.length, assets: assetPaths.size, localRequests: checks, sourceCommit: source.sourceCommit, exactCommitBuild: source.exactCommitBuild, limits: 'Local HTTP/HTML checks only; no browser interactions, real account, billing, or live backend tests. Public link existence does not validate fragment targets, external sites or member/API destinations.' }, null, 2));
   } finally {
     if (server?.pid && server.exitCode === null && server.signalCode === null) {
       const stopped = once(server, 'exit');
