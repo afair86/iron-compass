@@ -20,12 +20,12 @@ function imagesInMarkdown(markdown: string): string[] {
 
 const STATIC_PAGE_DATES: Record<string, string> = {
   "/free-pack": "2026-12-01",
-  "/": "2026-12-01",
+  "/": "2026-12-05",
   "/start": "2026-11-12",
-  "/download": "2026-12-01",
+  "/download": "2026-12-05",
   "/pricing": "2026-11-04",
   "/about": "2026-11-04",
-  "/blog": "2026-12-01",
+  "/blog": "2026-12-05",
   "/contact": "2026-12-01",
   "/privacy": "2026-12-01",
   "/terms": "2026-12-01",

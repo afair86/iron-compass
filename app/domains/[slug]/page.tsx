@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import { absoluteUrl, CANONICAL_DOMAIN_SLUGS, type CanonicalDomainSlug } from "@/lib/site";
-import { appSoftwareSchema } from "@/lib/appSchema";
 import { buildDomainMetadata, domainContentMap } from "../content";
 import DomainPageView from "../components/DomainPageView";
 import { domainNarratives } from "../narratives";
@@ -36,7 +35,11 @@ export default async function DomainSlugPage({ params }: Props) {
           { "@type": "ListItem", position: 3, name: narrative.h1Title, item: absoluteUrl(`/domains/${slug}`) },
         ],
       },
-      { ...appSoftwareSchema, offers: undefined },
+      {
+        "@type": "WebPage", name: narrative.h1Title,
+        url: absoluteUrl(`/domains/${slug}`),
+        publisher: { "@id": absoluteUrl("/#organization") },
+      },
     ],
   };
   return (

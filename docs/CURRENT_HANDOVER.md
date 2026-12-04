@@ -1,3 +1,22 @@
+## 5 December 2026 Brisbane — first SEO repair candidate, locally verified
+
+Codex; checkout website-dev-dependency-20261201; branch fix/seo-content-discovery-20261205; base HEAD 2cfdced57d0c79836bfffcdf54d0252e3b45a59d. Local uncommitted candidate, not pushed or deployed. Prior checkpoints preserved.
+
+Changed app/blog/[slug]/page.tsx, new lib/relatedPosts.ts and tests/related-posts.test.mjs: topic-matched recommendations now rotate from the current article, prioritise same-category siblings and avoid self/duplicate links. Changed content/blog/discipline-without-burnout-load-recovery.mdx and added matching narration source: removed unsupported physiological, injury, dietary and rigid recovery claims; replaced with practical capacity planning and three relevant contextual guide links; truthful updated date; listenAudio remains false. No audio generation, app, dependencies, hero/layout, analytics, price or email change.
+
+Actual checks: build/TypeScript pass; 87 tests pass, 1 optional skipped; lint 0 errors/4 existing warnings; 211 local HTTP checks including all121 sitemap pages,27redirects,16assets pass. Local121-page link graph: blogs with at most one incoming page decreased from25 recorded live baseline to1 candidate (discipline-compliance-engine). This is link coverage, not ranking uplift. Remaining article contains unsupported health-related claims; do not boost it before editorial review. Browser opened changed article desktop and390px; oneH1, no horizontal overflow, image/heading readable, clicked weekly-reset contextual link and confirmed correct destination; no captured console errors. Temporary viewport reset.
+
+Initial build failed fetching Google Fonts under sandbox; network-enabled retry first exposed Git ownership mismatch, resolved with process-only exact-directory safe.directory configuration, no global change. Final build passed. Two source-test fixture failures under sandbox resolved in unrestricted test run. No release gate weakened. Candidate is correctly labelled exactCommitBuild=false because uncommitted. Hosted preview, exact-source CI, production parity/rollback gates and remaining audit findings are outstanding. No all-issues-fixed or full competitor-report completion claim.
+
+Next: finish remaining content/affected-row assessment, then prepare exact-source hosted preview under release safeguards. Private evidence: outputs/seo-audit-20261205/repair-tests.txt, repair-smoke.txt and repair-link-graph.json outside this repo. This checkpoint is local; remote synchronization not claimed.
+## 5 December 2026 Brisbane — SEO evidence refresh, no release
+
+Codex read-only audit used website-dev-dependency-20261201, branch fix/dev-cross-spawn-20261201, HEAD2cfdced57d0c79836bfffcdf54d0252e3b45a59d. Live source independently remains4ae7dcd0a6bcf60820fbc30676afa6a9067067e4, clean exact build. All121 sitemap URLs and8 additional public internal destinations returned200; normalized canonical, title/description, H1, JSON-LD parsing, duplicate-title/description and orphan checks passed. These are bounded technical checks, not indexing or rich-result eligibility. Initial network sandbox EACCES resolved through authorised read-only execution. Literal homepage trailing-slash comparison was a harness false positive, resolved by URL normalization.
+
+Existing related-post selection and contextual internal-link coverage warrant a focused relevance review. Public app crawl warnings must not cause app privacy restrictions to be removed. Authentic review evidence remains required before claiming software-app rich-result eligibility. Account figures and provider evidence remain private outside this repository. Full keyword/account/content/performance verification is not complete. No product, app/API/native, analytics, email, dependency, production configuration or deployment changes. Only this handover is locally modified; no push or synchronization receipt claimed.
+
+Next: finish included-tool keyword/indexing evidence and prepare a small reviewed internal-link/content candidate in a separate branch, preserving existing release gates. No new paid services or automatic disavow.
+
 ## 2 December 2026 — Audit repairs published and verified
 
 Live source 4ae7dcd0a6bcf60820fbc30676afa6a9067067e4, deployment dpl_3vFQk1NNaxMqFApPDRsZnf5uqZEu. Rollback dpl_F1YMn5gN2ZHuQZZECqjnraB5wJ5Z. Approved boat image, layout, pricing, app routing and active email sequence preserved. Security patches include cross-spawn7.1.0, minimatch11.0.8 and ws8.23.0; runtime dependency records unchanged. Repaired unsupported content, misleading summaries, visible drafting text, arithmetic, non-visible price schema and policy wording.
@@ -472,9 +491,3 @@ Next engineering priorities are hosted source-provenance verification and propor
 
 ## 14 November 2026 — owner requested brighter, more photorealistic man
 Generated a brighter photographic-style revision from the existing hero, retaining the seated man/lookout composition. Copied the generated asset to public/images/home/horizon-man.png in this isolated branch; source original remains in git and generated original retained. Not deployed. Earlier CSS-only screenshot evidence predates this new asset; responsive crop, image optimisation and text contrast must be rechecked before release.
-
-
-
-
-
-

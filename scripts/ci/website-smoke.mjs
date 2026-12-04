@@ -126,13 +126,19 @@ export function checkLaunchedApp(html, pagePath) {
     const data=JSON.parse(script[2]);nodes.push(...(data['@graph']??[data]));
   }
   const software=nodes.filter(n=>n['@type']==='SoftwareApplication');
+  if (pagePath === '/') {
+    assert(nodes.some(n=>n['@type']==='WebPage'), 'Homepage missing WebPage schema');
+    assert.equal(software.length,0,'App rich-result markup belongs on the app overview');
+    assert(!/A\$\s*\d/.test(html), 'Homepage must not display price amounts');
+    return;
+  }
   assert(software.length>0,`${pagePath}: missing software schema`);
   for(const app of software){
     assert(app.operatingSystem.includes('iOS')&&app.operatingSystem.includes('Web'),`${pagePath}: platform schema out of date`);
     assert(storeLinks.some(a=>a.href.replaceAll('&amp;','&')===app.downloadUrl),`${pagePath}: schema download differs from visible badge`);
-    if (pagePath === '/' || pagePath === '/download') {
-      assert.equal(app.offers, undefined, `${pagePath}: must not publish non-visible priced offers`);
-      if (pagePath === '/') assert(!/A\$\s*\d/.test(html), 'Homepage must not display price amounts');
+    if (pagePath === '/download') {
+      assert.deepEqual(app.offers, { '@type':'Offer',name:'Free',price:'0',priceCurrency:'AUD',url:'https://ironcompassai.com/pricing' }, 'App overview must describe only its visible free entry');
+      assert.match(html,/Start free/i,'Free offer must be visible');
       continue;
     }
     assert.deepEqual(app.offers.map(({name,price,priceCurrency})=>({name,price,priceCurrency})),[
