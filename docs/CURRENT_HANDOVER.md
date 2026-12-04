@@ -1,3 +1,9 @@
+## Release checkpoint — 5 December 2026 Brisbane
+
+Live source 068f12361974e9b71f0d583b1d4a13b617c87fcd, deployment dpl_BgbHqTWM46hF2c6kX6cHAtHjwtJ6. Corrected preview, production-settings stage and live each passed335 hosted checks. CI47372396301 passed.87 tests passed,1 optional skip; build/types passed, lint0errors/4existingwarnings, audit0vulnerabilities. App HTML for /app,/app/auth,/app/forgot-password and both JS/CSS assets match saved PRE-promotion hashes and headers. Apex/www map to this artifact; www retains308apex redirect. Ten-minute runtime query found no errors. Desktop home and390px article checks passed; live contextual link navigated correctly. Rollback dpl_3vFQk1NNaxMqFApPDRsZnf5uqZEu. Full audit remains open.
+
+Live121-page graph:25weak blog pages before,1after (the-eight-domains-every-man-must-master). This is link coverage, not rankings. Follow-up local work now clarifies25generic Start anchors and2LearnMore labels, revises outdated eight-domain historical guidance and adds its relevant directory link; not yet tested/released.
+
 ## 5 December 2026 Brisbane — first SEO repair candidate, locally verified
 
 Codex; checkout website-dev-dependency-20261201; branch fix/seo-content-discovery-20261205; base HEAD 2cfdced57d0c79836bfffcdf54d0252e3b45a59d. Local uncommitted candidate, not pushed or deployed. Prior checkpoints preserved.
