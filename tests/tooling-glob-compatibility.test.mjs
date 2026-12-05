@@ -8,9 +8,17 @@ const {minimatch}=estreeRequire('minimatch');
 const version=JSON.parse(require('node:fs').readFileSync(join(dirname(estreeRequire.resolve('minimatch/package.json')),'package.json'),'utf8')).version;
 
 test('Scoped tooling override resolves patched named API without changing legacy consumers',()=>{
-  assert.equal(version,'11.0.8');assert.equal(typeof minimatch,'function');
+  assert.equal(version,'11.0.10');assert.equal(typeof minimatch,'function');
   const eslintRequire=createRequire(require.resolve('eslint'));
   assert.equal(eslintRequire('minimatch/package.json').version,'3.1.5','unrelated legacy function API is not overridden');
+});
+
+test('Untrusted prototype options cannot poison later default matcher results',()=>{
+  const pattern='closure-security-case-*.ts';
+  assert.equal(minimatch('CLOSURE-SECURITY-CASE-A.TS',pattern),false);
+  minimatch('CLOSURE-SECURITY-CASE-A.TS',pattern,JSON.parse('{"__proto__":{"nocase":true}}'));
+  assert.equal(minimatch('CLOSURE-SECURITY-CASE-A.TS',pattern),false);
+  assert.equal(minimatch('closure-security-case-a.ts',pattern),true);
 });
 
 test('Project-service default-project glob semantics remain compatible for repository paths',()=>{
