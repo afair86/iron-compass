@@ -1,13 +1,13 @@
 ---
 title: "Cashflow Command with an AI Copilot"
-description: "Use AI to monitor, model, and adjust your cashflow weekly so you never fly blind in volatile markets."
+description: "Build a weekly cashflow review with checked figures, clear assumptions and optional AI summaries. Keep financial decisions and data sharing under your control."
 date: "2026-02-09"
 category: "Financial Power"
 slug: "cashflow-command-ai-copilot"
 metaTitle: "How to Track Cashflow with AI — Weekly System for Busy Men"
-metaDescription: "Track cashflow weekly with AI: see runway, catch leaks early, and make faster money decisions. Built for founders and operators who can't fly blind."
+metaDescription: "Build a weekly cashflow review with checked figures, clear assumptions and optional AI summaries. Keep financial decisions and data sharing under your control."
 keywords: ["cashflow management", "ai finance assistant", "personal runway", "scenario planning", "expense telemetry"]
-updated: "2026-12-01"
+updated: "2026-12-05"
 listenAudio: false
 image: "/images/blog/cashflow-command-ai-copilot-hero.png"
 imageAlt: "Cashflow Command with an AI Copilot"
@@ -19,14 +19,16 @@ imageAlt: "Cashflow Command with an AI Copilot"
 
 - **Related semantic terms:** runway model, scenario planning, expense telemetry
 
-Cashflow slips when visibility lags reality. Bank balances tell you the past; decisions require forward sight. An AI copilot can ingest transaction feeds, surface anomalies, run scenarios, and propose cuts or plays in minutes. This guide gives you a simple stack, a 30-minute weekly council, playbooks for signals, and guardrails for privacy.
+Start with what is due, what is likely to arrive and the cash available today. A spreadsheet can put those figures in order; an AI assistant can help explain a checked summary. This guide describes an optional workflow using separate tools, not a banking connection inside Iron Compass. It is a planning exercise, not personalised financial, investment or tax advice.
+
+For a practical starting point, [business.gov.au provides a cashflow statement template](https://business.gov.au/finance/cash-flow/set-up-a-cash-flow-statement). Record when receipts and payments are expected, distinguish estimates from actuals, and state whether figures include GST.
 
 ## Quick Start Checklist (Same Day)
 
 - Export last 90 days of transactions.
 - Categorize into essentials/growth/optional/debt/taxes.
 - Build a tab for runway (cash / average monthly burn).
-- Paste data into an LLM with the prompt in the "Sample Prompts" section.
+- Keep raw statements in your own accounting tool. If you use an AI service, share only the minimum category totals needed, after checking its data-use settings and your authority to share them. Remove account numbers, names and transaction references.
 - Schedule your first Cash Council for this week and invite your partner/cofounder.
 
 ## Data Hygiene So the Copilot Stays Smart
@@ -48,7 +50,7 @@ You can later port this to a small Node or Python service if you prefer code, bu
 
 ## Sample Weekly Brief (LLM Output Example)
 
-"Cash: $42,500. Runway: 4.2 months at $10,200 burn. Variance: software up 22% due to Figma seat increases; travel up $380 (one-off). Two new recurring vendors detected: 'Zaplink' at $29/mo and 'DataCloud' at $89/mo. If you cut optional spend by 15%, runway extends to 5.0 months. If invoices A ($6k) and B ($4k) slip by 30 days, runway drops to 3.5 months. Recommend: cancel Zaplink, negotiate DataCloud, and accelerate invoice A collection." Print or pin this for the council.
+Illustrative figures, not a customer result: available cash is $42,500 and net cash outflow is $10,200 per month. If both stay unchanged, $42,500 / $10,200 gives about 4.2 months of runway. Reducing the **total net monthly outflow** by 15% makes it $8,670 and extends this simplified estimate to about 4.9 months. Cutting only one spending category by 15% would produce a smaller saving. This calculation assumes constant outflows, no new funding and no cash reserved for other obligations; a dated forecast is needed to assess delayed invoices. Recalculate in the spreadsheet before using an AI summary.
 
 ## Partner and Team Alignment
 
@@ -104,7 +106,7 @@ Document decisions and the rationale. Next week, review what was executed.
 - **New recurring charge detected:** decide in the council if it stays; if not, cancel immediately and log.
 - **Revenue shortfall:** trigger a "yellow" state—cut discretionary by 15–25%, accelerate receivables, and review pricing.
 - **Runway under 3 months:** trigger "red"—slash optional spend, pause non-essential projects, prioritize cash collection, consider bridge revenue (short sprints, consulting).
-- **Consistent surplus:** allocate to a policy: 50% to runway, 30% to investment, 20% to skill or tool upgrades.
+- **Consistent surplus:** review upcoming obligations and reserves before deciding what is available. An investment allocation depends on your circumstances; this worksheet does not determine one.
 
 ## Building the Scenario Model
 
@@ -115,7 +117,7 @@ Keep it simple: rows for months, columns for inflows and outflows.
 - **Assumptions:** growth rates, churn, seasonality. Document them so you can adjust.
 - **Outputs:** runway months, cash balance by month, burn rate, and breakeven.
 
-Feed the model with real data weekly. Ask the AI copilot to produce a short narrative: "At current burn, runway is 4.2 months. If you cut growth by 15%, runway extends to 5.1 months. If expected invoices A and B slip by 30 days, runway drops to 3.3 months." Use that to decide.
+Update the spreadsheet with verified figures weekly. Ask an AI assistant to explain the calculated scenarios, keeping their assumptions visible: "Compare the base case with the case where these invoice receipts arrive 30 days later. Use only the balances and dates supplied. Identify the lowest projected cash balance and any missing inputs." Check the explanation against the spreadsheet; a delayed payment cannot be translated into a reliable runway figure without its amount, timing and the other cash movements.
 
 ## Risk and Safety
 
@@ -131,8 +133,8 @@ AI does not remove your responsibility. Protect your data and sanity.
 **No-Code Start (same day):**
 - Export last 90 days of transactions from your bank.
 - Paste into a spreadsheet with categories.
-- Ask an LLM: "Summarize this spend by category, highlight new recurring charges, and list the top five variances week over week." Copy the summary into your notes.
-- Build a simple runway tab: starting cash minus monthly burn.
+- If sharing is appropriate under the privacy checks above, give the assistant only de-identified category totals: "Summarize the variances shown. Do not infer vendors, transactions or missing amounts." Check its output before copying it into your notes.
+- Build a cash forecast: closing cash equals opening cash plus receipts minus payments. A separate simplified runway estimate divides available cash by positive net monthly outflow; it does not replace a dated forecast.
 
 **Light-Code Upgrade (weekend):**
 - Use a finance aggregator to pull transactions daily into a Google Sheet via Apps Script.
@@ -180,5 +182,5 @@ Share the weekly summary, agree on thresholds for unilateral spending, and rotat
 ## Related reading
 - [Finance and provision](/domains/finance-provision)
 - [AI tools and judgement](/domains/ai-mastery)
-- [start](/start)
+- [Start with one responsibility](/start)
 

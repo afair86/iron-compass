@@ -2,7 +2,7 @@
  * One-shot: link this repo to the Vercel project using VERCEL_TOKEN from .env.local.
  * Usage: node scripts/vercel-link.mjs [project-name]
  */
-import { readFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";

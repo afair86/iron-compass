@@ -57,7 +57,7 @@ export const griefArticles: HubArticle[] = [
     description:
       "Rebuild after divorce with practical stability, clear standards and integrity. Daily actions, a weekly review and a longer-term direction.",
     datePublished: "2025-11-29",
-    dateModified: "2026-11-05",
+    dateModified: "2026-12-05",
   },
 ];
 

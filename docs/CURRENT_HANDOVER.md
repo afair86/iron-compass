@@ -1,3 +1,66 @@
+## Follow-up release — 5 December 2026 Brisbane
+
+Live verified: 12ea3a9abf5da6f460dabc1bd396d32f93324631, deployment dpl_Esi4HKhwy19M239N65LAA2qEetVR, https://ironcompassai.com . Rollback: dpl_J8scfkcVkNgU63WjqJdhbNk7QhS5. This checkpoint supersedes historical connection/consent and deployment statements below.
+
+Corrected two further articles: removed an unsupported AI time-saving percentage; corrected cash-runway arithmetic and assumptions, removed a universal investment allocation, clarified external tools versus app features, reduced financial-data sharing and linked official cashflow guidance. Preserved article URLs, approved boat hero, layout, images, app routing, email and consent-controlled tracking. Patched development-only cross-spawn7.1.0→7.1.2 and scoped minimatch11.0.8→11.0.10 after CI disclosed new advisories; runtime dependency records unchanged. Added a cache-poisoning regression test and removed two unused imports.
+
+Exact-source CI47505975350 passed:88 tests,1 optional skip,0 failures; build/types and calculations passed; lint0 errors/2 existing warnings; advisory audit0. Product-identical preview335 checks passed; final production-settings stage335 and live335 checks passed. Three app HTML routes and two assets match the saved immediate pre-promotion hashes and relevant headers. Mobile article375px actual width has no overflow and oneH1; second article checked; no captured console errors. Apex/www promotion completed. Last-ten-minute runtime query returned no errors; this is point-in-time observation, not continuous monitoring or physical-device certification.
+
+Search-account findings: all16 Semrush anchor rows are now read; earlier inaccessible six rows are resolved as an evidence gap. The old missingH1 and two blocked-resource rows belong to the app boundary, which remains protected. Privacy notice223 detail provides only errorType2 with no explanatory recommendation; no verified policy defect or basis for a speculative legal rewrite. Semrush snapshot predates repairs; new crawl/AU tracking remains unsaved. Google indexing and genuine ratings are external outcomes, not deploy gates that can be manufactured.
+
+OpenSEO Analytics/profile permission explicitly approved and consent completed, but a fresh OAuth flow still returns state_mismatch; connector confirms no connected Analytics account. Approval is no longer the blocker. Existing website tracking is unchanged; no duplicate property/tag or new collection activated. Full qualitative/competitor/device/specialist acceptance and three source gaps remain open. No full-audit-complete claim. App handoff: no app/API/native/billing source or configuration changed; no app-owned acceptance claimed.
+
+Evidence: outputs/seo-audit-20261205/closure-final.json, stage-closure/report.json, live-closure/report.json, closure-audit-after.json. Original programme statuses and acceptance criteria remain authoritative.
+
+## Content repair release — 5 December 2026 Brisbane
+
+Live: 37b01ca8b95a52ace547fb6afd8fd58469cc3d96, deployment dpl_J8scfkcVkNgU63WjqJdhbNk7QhS5, https://ironcompassai.com . Rollback: dpl_EbNtY45WTYgKYz7w31SE3AVRnEZm. Thirteen articles corrected; five substantial rewrites remove unsupported rehabilitation schedules, health/physiology guarantees and generic exercise prescriptions. Eight targeted language repairs include matching FAQ schema. Existing article slugs, imagery, layout, boat hero, app routes and email/Analytics implementation retained. Revised descriptions, truthful modified dates, image captions and repeated headings corrected. Thirteen narration sources aligned; stale audio remains disabled. No generated audio, spending or new tracking.
+
+Verification: exact-source CI47385176446 passed;87 tests passed,1 optional skip,0 failures; build/types passed; lint0 errors/4 existing warnings; dependency audit0 vulnerabilities.211 local HTTP checks passed. Preview335, production-settings stage335, live335 checks passed. Three app HTML routes and two assets match both immediate pre-promotion and original pre-task baselines. Mobile viewport requested390px, actual content375px: no horizontal overflow, one H1, readable article; contextual weekly-reset navigation passed; no captured console errors. Physical devices and real-user performance are not implied.
+
+Failures resolved: sandbox Git-fixture permissions required an authorised unrestricted rerun; the first local smoke attempt omitted PRODUCT_APP_UPSTREAM_URL, then passed with the documented local fixture. No test gate was weakened.
+
+Still open: OpenSEO Analytics consent is awaiting specific approval after automatic approval review rejected the broad authorisation as insufficient for Analytics/profile access. Semrush read navigation works but interactions still time out before dispatch; AU tracking and recrawl are not saved. The privacy-page notice remains unexplained; its detail page confirms200 and self-canonical, so no speculative privacy-policy rewrite was made. Google indexing and authentic review evidence are external outcomes. Full journal/competitor/device/specialist assurance and original source gaps remain open. This is a verified content repair release, not closure of every audit requirement.
+
+Evidence: outputs/seo-audit-20261205/content-close-final.json, content-close-ci.json, content-close-tests.txt, content-close-build.txt, content-close-smoke.txt, preview-content-close/report.json, stage-content-close/report.json, live-content-close/report.json. All230 website/46 app checks and original acceptance/source gaps preserved. App workstream handoff: no app-owned source/config/entitlement/API change; only public article content changed; no new app acceptance claimed.
+
+## Final release — 5 December 2026 Brisbane
+
+LIVE VERIFIED: b733700ded85bd52122328a05ea2e6ff9e9e9d4d, deployment dpl_EbNtY45WTYgKYz7w31SE3AVRnEZm at https://ironcompassai.com . Both apex and www map to this artifact; www retains its308redirect. PR25 contains both repair commits. Rollback: dpl_BgbHqTWM46hF2c6kX6cHAtHjwtJ6 (first batch); original pre-task rollback dpl_3vFQk1NNaxMqFApPDRsZnf5uqZEu. App/API/native/billing/credentials and production environment settings unchanged.
+
+Completed: topic-matched related reading; three article repairs (two discipline guides and the historical domain-name map); appropriate WebPage versus SoftwareApplication schema with the visible free offer;25descriptive Start link labels and2destination-specific guide labels; relevant historical-map directory link; matching modified dates where content materially changed. Preserve approved boat hero, layout, imagery, existing URLs, plan behaviour, privacy exclusions and consented email/analytics.
+
+Exact-source CI47378047715 passed all gates (full tests, build/types, lint, dependency audit, calculations and local HTTP checks). Same test inventory:87passed/1optional skip; lint0errors/4pre-existingwarnings;0dependency advisories. Follow-up preview335, production-settings stage335 and live335 checks passed. Post-release121-page graph:25blogs with at most one incoming page before,0after; no exact generic Start/LearnMore anchors remain in fetched public pages. This is measured link coverage, not ranking or conversion uplift. Three app HTML routes and both JS/CSS assets still match the ORIGINAL pre-task4ae7dcd baseline hashes/relevant headers. Desktop contextual navigation and390px guide-card readability passed; no captured console errors. Ten-minute project runtime query returned no errors; this is point-in-time observation, not an ongoing monitor or physical-device certificate.
+
+Remaining external/unverified: Semrush controls fail before dispatch, so AU keyword setup and fresh provider recrawl are unsaved; OpenSEO's GA4 connection is absent despite existing consented pack tracking; Google pricing-page indexing remains discovered/notindexed; app rich results still need genuine review evidence. Verified Semrush8blocked routes and1noindex are intentional app boundaries;4image-link notices are intentional screenshot enlargement. Privacy optimization detail and6remaining anchor-report rows could not be opened, although the full source/live exact generic-anchor scan is clear. Full qualitative journal review, detailed competitor assessment, field performance, specialist/device and original programme source gaps remain open. No all-issues-fixed or full-audit-complete claim.
+
+Private evidence: outputs/seo-audit-20261205/REPAIR-RELEASE.md, final-post-release.json, followup-ci.json and preview-followup/stage-followup/live-followup/report.json. Reported host capture times are UTC; date above is Brisbane. No outreach, customer writes or new tracking activated.
+
+## Release checkpoint — 5 December 2026 Brisbane
+
+Live source 068f12361974e9b71f0d583b1d4a13b617c87fcd, deployment dpl_BgbHqTWM46hF2c6kX6cHAtHjwtJ6. Corrected preview, production-settings stage and live each passed335 hosted checks. CI47372396301 passed.87 tests passed,1 optional skip; build/types passed, lint0errors/4existingwarnings, audit0vulnerabilities. App HTML for /app,/app/auth,/app/forgot-password and both JS/CSS assets match saved PRE-promotion hashes and headers. Apex/www map to this artifact; www retains308apex redirect. Ten-minute runtime query found no errors. Desktop home and390px article checks passed; live contextual link navigated correctly. Rollback dpl_3vFQk1NNaxMqFApPDRsZnf5uqZEu. Full audit remains open.
+
+Live121-page graph:25weak blog pages before,1after (the-eight-domains-every-man-must-master). This is link coverage, not rankings. Follow-up local work now clarifies25generic Start anchors and2LearnMore labels, revises outdated eight-domain historical guidance and adds its relevant directory link; not yet tested/released.
+
+## 5 December 2026 Brisbane — first SEO repair candidate, locally verified
+
+Codex; checkout website-dev-dependency-20261201; branch fix/seo-content-discovery-20261205; base HEAD 2cfdced57d0c79836bfffcdf54d0252e3b45a59d. Local uncommitted candidate, not pushed or deployed. Prior checkpoints preserved.
+
+Changed app/blog/[slug]/page.tsx, new lib/relatedPosts.ts and tests/related-posts.test.mjs: topic-matched recommendations now rotate from the current article, prioritise same-category siblings and avoid self/duplicate links. Changed content/blog/discipline-without-burnout-load-recovery.mdx and added matching narration source: removed unsupported physiological, injury, dietary and rigid recovery claims; replaced with practical capacity planning and three relevant contextual guide links; truthful updated date; listenAudio remains false. No audio generation, app, dependencies, hero/layout, analytics, price or email change.
+
+Actual checks: build/TypeScript pass; 87 tests pass, 1 optional skipped; lint 0 errors/4 existing warnings; 211 local HTTP checks including all121 sitemap pages,27redirects,16assets pass. Local121-page link graph: blogs with at most one incoming page decreased from25 recorded live baseline to1 candidate (discipline-compliance-engine). This is link coverage, not ranking uplift. Remaining article contains unsupported health-related claims; do not boost it before editorial review. Browser opened changed article desktop and390px; oneH1, no horizontal overflow, image/heading readable, clicked weekly-reset contextual link and confirmed correct destination; no captured console errors. Temporary viewport reset.
+
+Initial build failed fetching Google Fonts under sandbox; network-enabled retry first exposed Git ownership mismatch, resolved with process-only exact-directory safe.directory configuration, no global change. Final build passed. Two source-test fixture failures under sandbox resolved in unrestricted test run. No release gate weakened. Candidate is correctly labelled exactCommitBuild=false because uncommitted. Hosted preview, exact-source CI, production parity/rollback gates and remaining audit findings are outstanding. No all-issues-fixed or full competitor-report completion claim.
+
+Next: finish remaining content/affected-row assessment, then prepare exact-source hosted preview under release safeguards. Private evidence: outputs/seo-audit-20261205/repair-tests.txt, repair-smoke.txt and repair-link-graph.json outside this repo. This checkpoint is local; remote synchronization not claimed.
+## 5 December 2026 Brisbane — SEO evidence refresh, no release
+
+Codex read-only audit used website-dev-dependency-20261201, branch fix/dev-cross-spawn-20261201, HEAD2cfdced57d0c79836bfffcdf54d0252e3b45a59d. Live source independently remains4ae7dcd0a6bcf60820fbc30676afa6a9067067e4, clean exact build. All121 sitemap URLs and8 additional public internal destinations returned200; normalized canonical, title/description, H1, JSON-LD parsing, duplicate-title/description and orphan checks passed. These are bounded technical checks, not indexing or rich-result eligibility. Initial network sandbox EACCES resolved through authorised read-only execution. Literal homepage trailing-slash comparison was a harness false positive, resolved by URL normalization.
+
+Existing related-post selection and contextual internal-link coverage warrant a focused relevance review. Public app crawl warnings must not cause app privacy restrictions to be removed. Authentic review evidence remains required before claiming software-app rich-result eligibility. Account figures and provider evidence remain private outside this repository. Full keyword/account/content/performance verification is not complete. No product, app/API/native, analytics, email, dependency, production configuration or deployment changes. Only this handover is locally modified; no push or synchronization receipt claimed.
+
+Next: finish included-tool keyword/indexing evidence and prepare a small reviewed internal-link/content candidate in a separate branch, preserving existing release gates. No new paid services or automatic disavow.
+
 ## 2 December 2026 — Audit repairs published and verified
 
 Live source 4ae7dcd0a6bcf60820fbc30676afa6a9067067e4, deployment dpl_3vFQk1NNaxMqFApPDRsZnf5uqZEu. Rollback dpl_F1YMn5gN2ZHuQZZECqjnraB5wJ5Z. Approved boat image, layout, pricing, app routing and active email sequence preserved. Security patches include cross-spawn7.1.0, minimatch11.0.8 and ws8.23.0; runtime dependency records unchanged. Repaired unsupported content, misleading summaries, visible drafting text, arithmetic, non-visible price schema and policy wording.
@@ -472,9 +535,3 @@ Next engineering priorities are hosted source-provenance verification and propor
 
 ## 14 November 2026 — owner requested brighter, more photorealistic man
 Generated a brighter photographic-style revision from the existing hero, retaining the seated man/lookout composition. Copied the generated asset to public/images/home/horizon-man.png in this isolated branch; source original remains in git and generated original retained. Not deployed. Earlier CSS-only screenshot evidence predates this new asset; responsive crop, image optimisation and text contrast must be rechecked before release.
-
-
-
-
-
-

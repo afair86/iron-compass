@@ -1,6 +1,5 @@
 import ApprovedHome from "./components/ApprovedHome";
-import { appSoftwareSchema } from "@/lib/appSchema";
-import { buildPageMetadata } from "@/lib/site";
+import { absoluteUrl, buildPageMetadata } from "@/lib/site";
 
 export const metadata = {
   ...buildPageMetadata({
@@ -15,8 +14,13 @@ export const metadata = {
   },
 };
 
-// Prices remain on the pricing and app overview pages, not this introduction.
-const appSchema = { "@context": "https://schema.org", ...appSoftwareSchema, offers: undefined };
+// The homepage introduces the brand; detailed app markup belongs on /download.
+const appSchema = {
+  "@context": "https://schema.org", "@type": "WebPage",
+  "@id": absoluteUrl("/#webpage"), url: absoluteUrl("/"),
+  name: "Iron Compass AI | Discipline, Direction and Follow-Through",
+  about: { "@id": absoluteUrl("/#organization") },
+};
 
 export default function HomePage() {
   return (

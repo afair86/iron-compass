@@ -11,7 +11,7 @@ export const metadata = buildPageMetadata({
   openGraph: {
     type: "article",
     publishedTime: "2025-11-29",
-    modifiedTime: "2026-11-05",
+    modifiedTime: "2026-12-05",
   },
   images: [practicalGuides["/articles/rebuilding-after-divorce-for-men"].image],
 });
@@ -25,11 +25,13 @@ const phases = [
     title: "Identity Rebuild",
     copy: "Define the standards and virtues you want to embody now. Identity returns through consistent action.",
     link: "/domains/identity",
+    linkLabel: "Read the Identity guide",
   },
   {
     title: "Discipline Reboot",
     copy: "Establish a manageable routine for rest, movement, practical tasks and a short evening review.",
     link: "/domains/discipline",
+    linkLabel: "Read the Discipline guide",
   },
   {
     title: "Purpose Reconstruction",
@@ -77,7 +79,7 @@ export default function ArticlePage() {
       title="How to Rebuild Your Life After Divorce as a Man"
       intro="Divorce can change your home, routines, responsibilities and plans for the future. Rebuilding starts with practical stability, clear standards and a direction you can carry with integrity."
       path="/articles/rebuilding-after-divorce-for-men"
-      dateModified="2026-11-05"
+      dateModified="2026-12-05"
     >
       <section>
         <h2>Where to start when everything has changed</h2>
@@ -184,7 +186,7 @@ export default function ArticlePage() {
               </p>
               {phase.link && (
                 <Link href={phase.link} className="underline text-xs">
-                  Learn More
+                  {phase.linkLabel}
                 </Link>
               )}
             </article>

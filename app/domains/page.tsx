@@ -76,6 +76,9 @@ export default function DomainsPage() {
             />
           ))}
         </div>
+        <p className={styles.lede}>
+          Looking for an older domain name? See <Link href="/blog/the-eight-domains-every-man-must-master">how the original names fit the ten-domain map</Link>.
+        </p>
       </div>
     </PageShell>
   );

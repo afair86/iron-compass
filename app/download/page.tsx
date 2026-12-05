@@ -86,7 +86,7 @@ export default function DownloadPage() {
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
-      { ...appSoftwareSchema, offers: undefined, mainEntityOfPage: absoluteUrl("/download") },
+      { ...appSoftwareSchema, offers: { "@type": "Offer", name: "Free", price: "0", priceCurrency: "AUD", url: absoluteUrl("/pricing") }, mainEntityOfPage: absoluteUrl("/download") },
       {
         "@type": "FAQPage",
         mainEntity: launchFaq.map((faq) => ({

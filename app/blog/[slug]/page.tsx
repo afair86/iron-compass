@@ -1,5 +1,6 @@
 import AppValuePanel from "@/app/components/AppValuePanel";
 import { articleAppContext } from "@/lib/articleAppContext";
+import { selectRelatedPosts } from "@/lib/relatedPosts";
 import "@/styles/stoic-dispatch.css";
 import {
   tryGetPostBySlug,
@@ -208,11 +209,7 @@ export default async function BlogPostPage({ params }: Props) {
     ? post.meta.practicalTool
     : null;
   const appContext = articleAppContext(post.meta);
-  const relatedPosts = getAllPosts()
-    .filter(
-      (item) => item.slug !== slug && articleAppContext(item) === appContext,
-    )
-    .slice(0, 3);
+  const relatedPosts = selectRelatedPosts(getAllPosts(), { ...post.meta, slug }, articleAppContext);
   const heroAlt =
     post.meta.imageAlt || `${post.meta.title} — illustrative scene`;
   const faqSchema =
