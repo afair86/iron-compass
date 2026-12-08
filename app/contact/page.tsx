@@ -85,11 +85,11 @@ export default function ContactPage() {
           </div>
           {formDeliveryAvailable ? <ContactForm /> : (
             <div className="space-y-3">
-              <a className="ic-btn-primary" href="mailto:adam.fairclough86@gmail.com">
+              <a className="ic-btn-primary" href="mailto:humanfirsttechnologies@gmail.com">
                 Email us
               </a>
               <p className="ic-section-copy ic-section-copy--muted text-sm">
-                adam.fairclough86@gmail.com. Include the email used for your Iron Compass AI account. Do not send passwords or payment-card details.
+                humanfirsttechnologies@gmail.com. Include the email used for your Iron Compass AI account. Do not send passwords or payment-card details.
               </p>
             </div>
           )}

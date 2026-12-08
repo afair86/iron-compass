@@ -16,7 +16,7 @@ export default function FormRecoveryNotice({ id, error, kind }: FormRecoveryNoti
       </p>
       <a
         className="ic-btn-ghost"
-        href={kind === "contact" ? "mailto:adam.fairclough86@gmail.com" : "/contact"}
+        href={kind === "contact" ? "mailto:humanfirsttechnologies@gmail.com" : "/contact"}
       >
         {kind === "contact" ? "Email us instead" : "Get help"}
       </a>

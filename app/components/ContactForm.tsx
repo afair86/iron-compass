@@ -42,7 +42,7 @@ export default function ContactForm() {
 
   return (
     <form action="/api/contact" method="post" onSubmit={handleSubmit} aria-busy={loading} aria-describedby={error ? "contact-submission-error" : undefined} className="w-full max-w-xl space-y-3 text-left">
-      <noscript><p>This form needs JavaScript. You can also email adam.fairclough86@gmail.com.</p></noscript>
+      <noscript><p>This form needs JavaScript. You can also email humanfirsttechnologies@gmail.com.</p></noscript>
       <label className="block text-sm" htmlFor="contact-name">
         Name
         <input
